@@ -12,7 +12,10 @@ import numpy as np
 import pandas as pd
 from sklearn.datasets import load_iris
 
+from pathlib import Path
 from time import sleep
+
+APP_DIR = Path(__file__).resolve().parent
 
 
 # ============================================================================
@@ -32,18 +35,18 @@ def load_model(model_type):
     try:
         sleep(2)  # Simulate loading time
         if model_type == "Logistic Regression":
-            return joblib.load("iris_logistic_model.pkl")
+            return joblib.load(APP_DIR / "iris_logistic_model.pkl")
         elif model_type == "Random Forest":
-            return joblib.load("iris_forest_model.pkl")
+            return joblib.load(APP_DIR / "iris_forest_model.pkl")
         elif model_type == "SVM":
-            return joblib.load("iris_svm_model.pkl")
+            return joblib.load(APP_DIR / "iris_svm_model.pkl")
         elif model_type == "neural network":
             return tensorflow.keras.models.load_model("iris_nn_model.h5")
         else:  # Decision Tree
-            return joblib.load("iris_tree_model.pkl")
+            return joblib.load(APP_DIR / "iris_tree_model.pkl")
     except FileNotFoundError as e:
         st.error(
-            f"❌ Model file not found! Please run sesi_4_ml_lite.ipynb first to train and save the models.\n\nError: {e}"
+            f"❌ Model file not found! Run `python train_model.py` from the `sesi 6` folder to recreate the model files.\n\nError: {e}"
         )
         st.stop()
 
@@ -73,10 +76,10 @@ def load_metadata():
     """Load iris metadata (cached for performance)"""
     try:
         # Load feature and target names
-        with open("iris_feature_names.txt", "r") as f:
+        with (APP_DIR / "iris_feature_names.txt").open(encoding="utf-8") as f:
             feature_names = [line.strip() for line in f.readlines()]
 
-        with open("iris_target_names.txt", "r") as f:
+        with (APP_DIR / "iris_target_names.txt").open(encoding="utf-8") as f:
             target_names = [line.strip() for line in f.readlines()]
 
         return feature_names, target_names

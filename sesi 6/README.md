@@ -17,18 +17,18 @@ Repository ini memiliki 2 aplikasi:
 
 ```text
 simple-deploy-model/
-├── README.md                   # Dokumentasi proyek
 ├── requirements.txt            # Daftar dependensi library
-├── .gitignore                  # Filter file cache & lingkungan virtual
-├── train_model.py              # Script otomatis latih & simpan model ML
-├── sesi_6_iris_app.py          # Aplikasi web prediksi bunga Iris (Production App)
-├── sesi_6_streamlit_basics.py  # Aplikasi web demo dasar-dasar Streamlit
-├── iris_feature_names.txt      # Metadata nama fitur input
-├── iris_target_names.txt       # Metadata nama target label
-├── iris_logistic_model.pkl     # Model: Logistic Regression
-├── iris_tree_model.pkl         # Model: Decision Tree
-├── iris_forest_model.pkl       # Model: Random Forest
-└── iris_svm_model.pkl          # Model: SVM (Support Vector Machine)
+└── sesi 6/
+    ├── README.md                   # Dokumentasi proyek
+    ├── train_model.py              # Script otomatis latih & simpan model ML
+    ├── sesi_6_iris_app.py          # Aplikasi web prediksi bunga Iris
+    ├── sesi_6_streamlit_basics.py  # Aplikasi web demo dasar-dasar Streamlit
+    ├── iris_feature_names.txt      # Metadata nama fitur input
+    ├── iris_target_names.txt       # Metadata nama target label
+    ├── iris_logistic_model.pkl     # Model: Logistic Regression
+    ├── iris_tree_model.pkl         # Model: Decision Tree
+    ├── iris_forest_model.pkl       # Model: Random Forest
+    └── iris_svm_model.pkl          # Model: SVM (Support Vector Machine)
 ```
 
 ---
@@ -79,9 +79,9 @@ Aplikasi ini dapat diakses secara publik melalui internet menggunakan layanan gr
 3. Pilih opsi **"I already have an app"**, lalu isi formulir deployment:
    - **Repository:** `pompymandislian/simple-deploy-model`
    - **Branch:** `main`
-   - **Main file path:** `sesi_6_iris_app.py`
+   - **Main file path:** `sesi 6/sesi_6_iris_app.py`
    - **App URL (Opsional):** Buat custom URL jika diinginkan (misal: `https://simple-deploy-model-pompy.streamlit.app`)
-4. Klik tombol **"Deploy!"**.
+4. Di **Advanced settings**, pilih **Python 3.13** agar versi scikit-learn yang digunakan untuk menyimpan model Iris (`1.6.1`) dapat diinstal. Simpan pengaturan, lalu klik **"Deploy!"**.
 5. Tunggu 1–2 menit saat Streamlit menginstall dependensi dari `requirements.txt`.
 6. 🎉 **Aplikasi Anda sekarang sudah live di internet dan siap dibagikan!**
 
@@ -100,12 +100,12 @@ cd simple-deploy-model
 ### Step 2: Buat & Aktifkan Virtual Environment (Disarankan)
 - **macOS / Linux:**
   ```bash
-  python3 -m venv venv
+  python3.13 -m venv venv
   source venv/bin/activate
   ```
 - **Windows:**
   ```bash
-  python -m venv venv
+  py -3.13 -m venv venv
   venv\Scripts\activate
   ```
 
@@ -116,26 +116,28 @@ pip install -r requirements.txt
 
 ### Step 4: Siapkan Model ML & Metadata (Jika belum ada)
 ```bash
+cd "sesi 6"
 python train_model.py
+cd ..
 ```
 
 ### Step 5: Jalankan Aplikasi Streamlit
 
 - **Menjalankan Aplikasi Prediksi Iris:**
   ```bash
-  streamlit run sesi_6_iris_app.py
+  streamlit run "sesi 6/sesi_6_iris_app.py"
   ```
   Buka browser di: **`http://localhost:8501`**
 
 - **Menjalankan Aplikasi Streamlit Basics:**
   ```bash
-  streamlit run sesi_6_streamlit_basics.py
+  streamlit run "sesi 6/sesi_6_streamlit_basics.py"
   ```
   Buka browser di: **`http://localhost:8501`**
 
 - **Menjalankan Keduanya Bersamaan (di 2 terminal berbeda):**
-  - Terminal 1: `streamlit run sesi_6_iris_app.py --server.port 8501`
-  - Terminal 2: `streamlit run sesi_6_streamlit_basics.py --server.port 8502`
+  - Terminal 1: `streamlit run "sesi 6/sesi_6_iris_app.py" --server.port 8501`
+  - Terminal 2: `streamlit run "sesi 6/sesi_6_streamlit_basics.py" --server.port 8502`
 
 ---
 
