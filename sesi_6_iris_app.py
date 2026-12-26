@@ -4,7 +4,7 @@ Sesi 6 — AI Deployment 101: Iris Classification App
 Aplikasi web interaktif untuk prediksi species Iris menggunakan model ML.
 Model dilatih di sesi_4_ml_lite.ipynb dan di-load di sini.
 
-Jalankan dengan: streamlit run iris_app.py
+Jalankan dengan: streamlit run sesi_6_iris_app.py
 """
 import streamlit as st
 import joblib
@@ -46,7 +46,7 @@ def load_model(model_type):
             return joblib.load(APP_DIR / "iris_tree_model.pkl")
     except FileNotFoundError as e:
         st.error(
-            f"❌ Model file not found! Run `python train_model.py` from the `sesi 6` folder to recreate the model files.\n\nError: {e}"
+            f"❌ Model file not found! Run `python train_model.py` from the repository root to recreate the model files.\n\nError: {e}"
         )
         st.stop()
 
